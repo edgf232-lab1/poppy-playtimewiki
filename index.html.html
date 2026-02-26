@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POPPY PLAYTIME [МЕГА-ВИКИ]</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Roboto+Condensed:wght@400;700&display=swap');
+
+        body {
+            background: #050000;
+            color: #f0e0e0;
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+
+        /* ШАПКА */
+        .header {
+            text-align: center;
+            padding: 50px 20px;
+            background: #0f0101;
+            border-bottom: 6px double #b22;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Creepster', cursive;
+            font-size: 100px;
+            color: #c22;
+            text-shadow: 5px 5px 0 #4a0000;
+        }
+
+        /* НАВИГАЦИЯ */
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 20px;
+            background: #0e0101;
+            border: 3px solid #a22;
+            border-radius: 80px;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: #220000;
+            color: #fbb;
+            border: 3px solid #a22;
+            padding: 15px 25px;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 60px;
+            font-family: 'Creepster', cursive;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: #a22;
+            color: black;
+            transform: scale(1.1);
+        }
+
+        .nav-btn.active {
+            background: #b33;
+            color: black;
+            border-color: white;
+        }
+
+        /* КОНТЕНТ */
+        .content-section {
+            display: none;
+            padding: 20px;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        /* КАРТОЧКИ */
+        .characters-grid, .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .character-card, .chapter-card {
+            background: #0c0101;
+            border: 3px solid #a22;
+            border-radius: 50px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .character-card img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px #d00);
+            margin-bottom: 15px;
+        }
+
+        .character-card h3 {
+            font-family: 'Creepster', cursive;
+            font-size: 36px;
+            color: #f66;
+        }
+
+        /* ВОПРОСЫ */
+        .question-section {
+            background: #0e0101;
+            border: 5px double #b44;
+            border-radius: 80px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .question-form {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .question-input {
+            flex: 1;
+            background: #1f0101;
+            border: 3px solid #b55;
+            padding: 20px;
+            font-size: 18px;
+            color: #fbb;
+            border-radius: 60px;
+        }
+
+        .question-btn {
+            background: #a22;
+            border: none;
+            color: black;
+            font-family: 'Creepster', cursive;
+            font-size: 28px;
+            padding: 15px 40px;
+            border-radius: 60px;
+            cursor: pointer;
+            border: 3px solid #f88;
+        }
+
+        .question-btn:hover {
+            background: #f44;
+        }
+
+        .chat-container {
+            background: #080000;
+            border: 3px solid #b33;
+            border-radius: 60px;
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .chat-message {
+            background: #150101;
+            border-left: 10px solid #c44;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 40px;
+        }
+
+        .message-question {
+            color: #fbb;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .message-answer {
+            color: #bff;
+            font-size: 22px;
+            background: #1a0303;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .message-time {
+            color: #b77;
+            margin-top: 10px;
+        }
+
+        /* СЕКРЕТНАЯ ПАНЕЛЬ */
+        .secret-panel {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            max-width: 95%;
+            background: #1c0101;
+            border: 8px double #f44;
+            border-radius: 70px;
+            padding: 30px;
+            z-index: 10000;
+            box-shadow: 0 0 200px #f00;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .secret-panel.show {
+            display: block;
+        }
+
+        .secret-panel h2 {
+            font-family: 'Creepster', cursive;
+            font-size: 50px;
+            color: #f66;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .secret-question {
+            background: #2a0202;
+            padding: 20px;
+            border-radius: 40px;
+            margin: 15px 0;
+            border: 3px solid #d44;
+        }
+
+        .secret-answer-input {
+            width: 100%;
+            padding: 15px;
+            background: #0f0101;
+            border: 3px solid #e55;
+            color: #fbb;
+            border-radius: 60px;
+            margin: 10px 0;
+        }
+
+        .secret-answer-btn {
+            background: #b33;
+            color: black;
+            border: none;
+            padding: 15px 25px;
+            font-family: 'Creepster', cursive;
+            font-size: 28px;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .secret-close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 50px;
+            color: #f66;
+            cursor: pointer;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        .footer {
+            margin-top: 80px;
+            padding: 30px;
+            text-align: center;
+            background: #070000;
+            border-top: 6px double #a33;
+        }
+    </style>
+</head>
+<body>
+    <div class="site-wrapper" style="max-width:1400px; margin:0 auto; padding:20px;">
+        <!-- ШАПКА -->
+        <div class="header">
+            <h1>POPPY PLAYTIME</h1>
+            <div style="color:#faa; background:#1f0101; display:inline-block; padding:10px 30px; border-radius:60px; margin-top:20px;">🔴 МЕГА-ЭНЦИКЛОПЕДИЯ 🔴</div>
+        </div>
+
+        <!-- НАВИГАЦИЯ -->
+        <div class="nav-bar">
+            <button class="nav-btn" onclick="showSection('home', this)">🏠 ГЛАВНАЯ</button>
+            <button class="nav-btn" onclick="showSection('chapters', this)">📖 ГЛАВЫ</button>
+            <button class="nav-btn" onclick="showSection('characters', this)">👥 ПЕРСОНАЖИ</button>
+            <button class="nav-btn" onclick="showSection('theories', this)">🧠 ТЕОРИИ</button>
+            <button class="nav-btn" onclick="showSection('secrets', this)">🔍 СЕКРЕТЫ</button>
+            <button class="nav-btn" onclick="showSection('questions', this)">❓ ВОПРОСЫ</button>
+            <button class="nav-btn" onclick="showSection('lore', this)">📜 ЛОР</button>
+        </div>
+
+        <!-- ГЛАВНАЯ -->
+        <div id="home" class="content-section active">
+            <div style="font-size: 60px; font-family:'Creepster'; color:#d44; text-align:center;">⚡ ДОБРО ПОЖАЛОВАТЬ ⚡</div>
+            <div style="background:#0e0101; border-radius:80px; padding:40px; margin:30px 0; text-align:center; font-size:22px;">
+                <p>Самый полный сайт по вселенной Poppy Playtime!</p>
+                <p>7 разделов, все персонажи, все главы, теории и секреты</p>
+            </div>
+        </div>
+
+        <!-- ГЛАВЫ -->
+        <div id="chapters" class="content-section">
+            <div style="font-size:60px; font-family:'Creepster'; color:#d44; text-align:center;">📖 ВСЕ ГЛАВЫ</div>
+            <div class="chapters-grid">
+                <div class="chapter-card">
+                    <h2 style="font-family:'Creepster'; color:#e55;">ГЛАВА 1</h2>
+                    <p><strong>Дата:</strong> 12 октября 2021</p>
+                    <p>Хагги Вагги, фабрика, GrabPack. Длительность: 1-2 часа.</p>
+                </div>
+                <div class="chapter-card">
+                    <h2 style="font-family:'Creepster'; color:#e55;">ГЛАВА 2</h2>
+                    <p><strong>Дата:</strong> 5 мая 2022</p>
+                    <p>Мама Длинноног, цветные руки. Длительность: 2-3 часа.</p>
+                </div>
+                <div class="chapter-card">
+                    <h2 style="font-family:'Creepster'; color:#e55;">ГЛАВА 3</h2>
+                    <p><strong>Дата:</strong> 30 января 2024</p>
+                    <p>Кисси Мисси, Дом Снов. Длительность: 4-5 часов.</p>
+                </div>
+                <div class="chapter-card">
+                    <h2 style="font-family:'Creepster'; color:#e55;">ГЛАВА 4</h2>
+                    <p><strong>Статус:</strong> В разработке</p>
+                    <p>Подземные лаборатории, Прототип.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПЕРСОНАЖИ -->
+        <div id="characters" class="content-section">
+            <div style="font-size:60px; font-family:'Creepster'; color:#d44; text-align:center;">👥 ПЕРСОНАЖИ</div>
+            <div class="characters-grid">
+                <div class="character-card">
+                    <img src="https://i.ibb.co/4T2Z1Qk/huggy.png" alt="Хагги" onerror="this.src='https://via.placeholder.com/200x200/330000/ff6666?text=HUGGY'">
+                    <h3>Хагги Вагги</h3>
+                    <div>🔵 ГЛАВА 1</div>
+                </div>
+                <div class="character-card">
+                    <img src="https://i.ibb.co/0VvL0qk/kissy.png" alt="Кисси" onerror="this.src='https://via.placeholder.com/200x200/550000/ff9999?text=KISSY'">
+                    <h3>Кисси Мисси</h3>
+                    <div>💖 ГЛАВА 3</div>
+                </div>
+                <div class="character-card">
+                    <img src="https://i.ibb.co/JtQqJ0D/mommy.png" alt="Мама" onerror="this.src='https://via.placeholder.com/200x200/330033/ff99ff?text=MOM'">
+                    <h3>Мама Длинноног</h3>
+                    <div>🕷️ ГЛАВА 2</div>
+                </div>
+                <div class="character-card">
+                    <img src="https://i.ibb.co/7jW1KpB/poppy.png" alt="Поупи" onerror="this.src='https://via.placeholder.com/200x200/222266/aaaaff?text=POPPY'">
+                    <h3>Поупи</h3>
+                    <div>🧸 ЗАГАДКА</div>
+                </div>
+                <div class="character-card">
+                    <img src="https://i.ibb.co/tDYmM1x/bubba.png" alt="Бабба" onerror="this.src='https://via.placeholder.com/200x200/226622/aaffaa?text=BUBBA'">
+                    <h3>Бабба</h3>
+                    <div>🦇 СОЮЗНИК</div>
+                </div>
+                <div class="character-card">
+                    <img src="https://i.ibb.co/9Z7vLJj/catnap.png" alt="Кэтнэп" onerror="this.src='https://via.placeholder.com/200x200/442200/ffbb77?text=CATNAP'">
+                    <h3>Кэтнэп</h3>
+                    <div>😴 ГЛАВА 3</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ТЕОРИИ -->
+        <div id="theories" class="content-section">
+            <div style="font-size:60px; font-family:'Creepster'; color:#d44; text-align:center;">🧠 ТЕОРИИ</div>
+            <div style="background:#0d0101; border-left:15px solid #b33; border-radius:40px; padding:30px; margin:30px 0;">
+                <h3 style="color:#f88; font-size:32px;">🔴 КТО ТАКОЙ ПРОТОТИП?</h3>
+                <p>Первая экспериментальная игрушка, управляет всеми.</p>
+            </div>
+            <div style="background:#0d0101; border-left:15px solid #b33; border-radius:40px; padding:30px; margin:30px 0;">
+                <h3 style="color:#f88; font-size:32px;">🎭 ИГРОК — БЫВШИЙ СОТРУДНИК?</h3>
+                <p>Многие знаки указывают на это.</p>
+            </div>
+        </div>
+
+        <!-- СЕКРЕТЫ -->
+        <div id="secrets" class="content-section">
+            <div style="font-size:60px; font-family:'Creepster'; color:#d44; text-align:center;">🔍 СЕКРЕТЫ</div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:25px;">
+                <div style="background:#1a0101; border:3px dashed #b44; border-radius:40px; padding:25px;">
+                    <h3>📼 КАССЕТА</h3>
+                    <p>В первой главе есть кассета с голосом ребёнка.</p>
+                </div>
+                <div style="background:#1a0101; border:3px dashed #b44; border-radius:40px; padding:25px;">
+                    <h3>🕸️ ПАУТИНА</h3>
+                    <p>В 3 главе есть комната с паутиной.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ВОПРОСЫ -->
+        <div id="questions" class="content-section">
+            <div style="font-size:60px; font-family:'Creepster'; color:#d44; text-align:center;">❓ ВОПРОСЫ</div>
+            <div class="question-section">
+                <div class="question-form">
+                    <input type="text" id="userQuestion" class="question-input" placeholder="ТВОЙ ВОПРОС...">
+                    <button class="question-btn" onclick="sendQuestion()">⬆️ СПРОСИТЬ</button>
+                </div>
+                <div id="chatBox" class="chat-container"></div>
+            </div>
+        </div>
+
+        <!-- ЛОР -->
+        <div id="lore" class="content-section">
+            <div style="font-size:60px; font-family:'Creepster'; color:#d44; text-align:center;">📜 ИСТОРИЯ</div>
+            <div style="background:#0c0101; border-radius:80px; padding:40px;">
+                <p>1930 — Основание компании</p>
+                <p>1950 — Эксперименты с живыми игрушками</p>
+                <p>1985 — Исчезновение сотрудников</p>
+                <p>1990 — Закрытие фабрики</p>
+                <p>2021 — Возвращение игрока</p>
+            </div>
+        </div>
+
+        <!-- ФУТЕР -->
+        <div class="footer">
+            <p>🔥 POPPY PLAYTIME MEGA WIKI 🔥</p>
+        </div>
+    </div>
+
+    <!-- СЕКРЕТНАЯ ПАНЕЛЬ -->
+    <div class="overlay" id="overlay" onclick="toggleSecretPanel()"></div>
+    <div class="secret-panel" id="secretPanel">
+        <span class="secret-close" onclick="toggleSecretPanel()">✖</span>
+        <h2>🔐 ПАНЕЛЬ УПРАВЛЕНИЯ</h2>
+        <div id="secretQuestionsList"></div>
+    </div>
+
+    <script>
+        // ========== ПОКАЗЫВАЕМ ГЛАВНУЮ ПРИ ЗАГРУЗКЕ ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('home').classList.add('active');
+            document.querySelector('.nav-btn').classList.add('active');
+            renderChat();
+        });
+
+        // ========== ФУНКЦИЯ ПЕРЕКЛЮЧЕНИЯ РАЗДЕЛОВ ==========
+        window.showSection = function(sectionId, btn) {
+            // Скрываем все разделы
+            document.querySelectorAll('.content-section').forEach(s => {
+                s.classList.remove('active');
+            });
+            
+            // Показываем нужный
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Убираем активный класс со всех кнопок
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            
+            // Добавляем активный класс нажатой кнопке
+            if (btn) {
+                btn.classList.add('active');
+            }
+        };
+
+        // ========== ДАННЫЕ ==========
+        let questions = JSON.parse(localStorage.getItem('poppyQuestions')) || [];
+
+        function saveQuestions() {
+            localStorage.setItem('poppyQuestions', JSON.stringify(questions));
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' });
+        }
+
+        // ========== ОТПРАВКА ВОПРОСА ==========
+        window.sendQuestion = function() {
+            const input = document.getElementById('userQuestion');
+            const text = input.value.trim();
+            
+            if (!text) {
+                alert('⚠️ Напиши вопрос!');
+                return;
+            }
+
+            const time = getCurrentTime();
+            
+            questions.push({
+                text: text,
+                answer: null,
+                time: time
+            });
+
+            saveQuestions();
+            renderChat();
+            updateSecretPanel();
+            input.value = '';
+
+            // ========== ОТПРАВКА НА ПОЧТУ ==========
+            const mailtoLink = `mailto:edgf232@gmail.com?subject=НОВЫЙ%20ВОПРОС%20POPPY%20PLAYTIME&body=Вопрос:%20${encodeURIComponent(text)}%0A%0AВремя:%20${encodeURIComponent(time)}%0A%0AОтветь%20в%20панели%20(Ctrl+Alt+P)`;
+            window.location.href = mailtoLink;
+            
+            alert('📧 Вопрос отправлен на edgf232@gmail.com!');
+        };
+
+        // ========== ОТРИСОВКА ЧАТА ==========
+        function renderChat() {
+            const chatBox = document.getElementById('chatBox');
+            if (!chatBox) return;
+
+            if (questions.length === 0) {
+                chatBox.innerHTML = '<div style="color:#966; text-align:center; padding:30px;">❓ ПОКА НЕТ ВОПРОСОВ</div>';
+                return;
+            }
+
+            let html = '';
+            questions.slice().reverse().forEach(q => {
+                html += '<div class="chat-message">';
+                html += '<div class="message-question">❓ ' + q.text + '</div>';
+                if (q.answer) {
+                    html += '<div class="message-answer">📢 ' + q.answer + '</div>';
+                } else {
+                    html += '<div class="message-answer" style="background:#331; color:#ba8;">⏳ ЖДЁТ ОТВЕТА...</div>';
+                }
+                html += '<div class="message-time">🕒 ' + q.time + '</div>';
+                html += '</div>';
+            });
+            
+            chatBox.innerHTML = html;
+        }
+
+        // ========== СЕКРЕТНАЯ ПАНЕЛЬ ==========
+        window.toggleSecretPanel = function() {
+            document.getElementById('secretPanel').classList.toggle('show');
+            document.getElementById('overlay').classList.toggle('show');
+            updateSecretPanel();
+        };
+
+        function updateSecretPanel() {
+            const listDiv = document.getElementById('secretQuestionsList');
+            if (!listDiv) return;
+
+            const unanswered = questions.filter(q => !q.answer);
+            
+            if (unanswered.length === 0) {
+                listDiv.innerHTML = '<p style="color:#966; text-align:center;">✅ НЕТ ВОПРОСОВ БЕЗ ОТВЕТА</p>';
+                return;
+            }
+
+            let html = '';
+            questions.forEach((q, index) => {
+                if (!q.answer) {
+                    html += '<div class="secret-question">';
+                    html += '<p><strong>Вопрос:</strong> ' + q.text + '</p>';
+                    html += '<p><small>🕒 ' + q.time + '</small></p>';
+                    html += '<input type="text" id="ans-' + index + '" class="secret-answer-input" placeholder="Твой ответ...">';
+                    html += '<button class="secret-answer-btn" onclick="answerQuestion(' + index + ')">📢 ОТВЕТИТЬ</button>';
+                    html += '</div>';
+                }
+            });
+            
+            listDiv.innerHTML = html;
+        }
+
+        // ========== ОТВЕТ НА ВОПРОС ==========
+        window.answerQuestion = function(index) {
+            const input = document.getElementById('ans-' + index);
+            const answer = input.value.trim();
+            
+            if (!answer) {
+                alert('⚠️ Напиши ответ!');
+                return;
+            }
+
+            questions[index].answer = answer;
+            saveQuestions();
+            renderChat();
+            updateSecretPanel();
+            input.value = '';
+        };
+
+        // ========== ГОРЯЧИЕ КЛАВИШИ ==========
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.altKey && e.code === 'KeyP') {
+                e.preventDefault();
+                toggleSecretPanel();
+            }
+        });
+    </script>
+</body>
+</html>
